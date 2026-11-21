@@ -6,6 +6,7 @@ import { TechLink } from "@/components/tech-link";
 import { hasLocale } from "@/i18n";
 
 import {
+  ComparisonTable,
   DesignNote,
   FeatureGrid,
   GalleryCover,
@@ -24,6 +25,7 @@ import { ShotGallery } from "../_components/gallery";
 import {
   SALON_ACCENTS,
   SALON_BANNER,
+  SALON_COMPARE,
   SALON_COVER,
   SALON_GALLERY_PATH,
   SALON_MORE_SHOT,
@@ -32,6 +34,7 @@ import {
   SALON_SLIDES,
   SALON_TABS,
 } from "./_components/pages";
+import { BeforeAfter } from "./_components/before-after";
 
 const SEO = {
   slug: "salonsvitlo",
@@ -61,8 +64,8 @@ export default async function SalonSvitloPage({ params }: { params: Promise<{ la
             { key: "Type", value: "E-commerce platform", sub: "storefront and closed back office" },
             {
               key: "Status",
-              value: "In development",
-              sub: "release planned for end of autumn 2026",
+              value: "Live",
+              sub: "launched November 2026",
             },
           ]}
           difficulty={{ level: 5, label: "Very hard" }}
@@ -112,11 +115,9 @@ export default async function SalonSvitloPage({ params }: { params: Promise<{ la
               Google Pay, Monobank or instalments, and pickup from the showroom.
             </p>
             <p>
-              It isn’t live yet. The domain salonsvitlo.com.ua still serves the shop’s old Horoshop
-              site, and the new storefront is due to replace it at the end of autumn 2026. The
-              screenshots on this page are a real build running on demo data: the products, prices
-              and photos are the shop’s own, while the customer, orders, reviews, labels and stock
-              levels are made up.
+              It went live on salonsvitlo.com.ua in November 2026, replacing the shop’s Horoshop
+              store. The screenshots on this page are the live store, shot as a guest a few days
+              after launch.
             </p>
           </Prose>
         </Section>
@@ -188,6 +189,107 @@ export default async function SalonSvitloPage({ params }: { params: Promise<{ la
               shot: SALON_MORE_SHOT,
             }}
           />
+        </Section>
+
+        <Section id="before-after">
+          <SectionLabel>Before and after</SectionLabel>
+          <Prose>
+            <p>
+              The day before the switch I crawled the old store end to end: 23,543 URLs indexed, 906
+              screenshots of every page type and state, and every page that isn’t a product timed in
+              a fresh browser, on desktop and on a phone. A day later I ran the same scripts against
+              the new storefront on the same domain.
+            </p>
+            <p>
+              Google’s real-user data had the old store <strong>failing Core Web Vitals</strong> on
+              both. On phones a tap took 227 ms to answer (INP; good is under 200 ms), and on
+              desktop the page jumped while it loaded (CLS 0.19; good is under 0.1). Its HTML was
+              never cached, catalogue listings took up to 5.2 s to start answering, and a first
+              visit to a catalogue or product page loaded its HTML twice, behind a check that cost
+              2–5 s.
+            </p>
+          </Prose>
+          <BeforeAfter pairs={SALON_COMPARE} />
+
+          <h3 className="mt-10 mb-3 text-16 font-medium text-fg">Where shoppers feel it</h3>
+          <ComparisonTable
+            columns={[
+              "Click until the result is on screen",
+              "Horoshop",
+              "New storefront",
+              "Change",
+            ]}
+            rows={[
+              ["First visit to a category", "5.3 s", "0.8 s", "7× faster"],
+              ["First visit to a product", "2.9 s", "0.5 s", "6× faster"],
+              ["Filter “in stock”, desktop", "2.71 s", "0.29 s", "9× faster"],
+              ["Search suggestions, desktop", "3.79 s", "0.91 s", "4× faster"],
+              ["Cart quantity +1, desktop", "2.11 s", "0.08 s", "27× faster"],
+              ["“Buy” input delay, phone", "296 ms", "144 ms", "halved"],
+              ["Open checkout, desktop", "1.5 s", "2.5 s", "slower"],
+            ]}
+          />
+
+          <h3 className="mt-8 mb-3 text-16 font-medium text-fg">Desktop, cold load</h3>
+          <ComparisonTable
+            columns={["Median, same 186 pages", "Horoshop", "New storefront", "Change"]}
+            rows={[
+              ["Server response (TTFB)", "0.81 s", "0.45 s", "−44%"],
+              ["Largest paint (LCP)", "1.05 s", "0.76 s", "−28%"],
+              ["Fully loaded", "1.76 s", "1.00 s", "−43%"],
+              ["First-party weight", "1.2 MB", "1.0 MB", "−17%"],
+              ["Layout shift (CLS)", "0.19", "0.00", "gone"],
+              ["Category listings, TTFB", "1.39 s", "0.61 s", "−56%"],
+              ["Slowest page, TTFB", "5.2 s", "3.5 s", "−32%"],
+            ]}
+          />
+          <h3 className="mt-8 mb-3 text-16 font-medium text-fg">Phone, cold load</h3>
+          <ComparisonTable
+            columns={["Median, same 186 pages", "Horoshop", "New storefront", "Change"]}
+            rows={[
+              ["Server response (TTFB)", "0.70 s", "0.46 s", "−34%"],
+              ["Largest paint (LCP)", "1.04 s", "0.72 s", "−31%"],
+              ["Fully loaded", "1.57 s", "1.01 s", "−36%"],
+              ["First-party weight", "715 KB", "950 KB", "+33%"],
+              ["First-party requests", "48", "148", "3×"],
+              ["Category listings, TTFB", "1.38 s", "0.46 s", "−67%"],
+              ["Slowest page, TTFB", "4.3 s", "6.2 s", "+46%"],
+            ]}
+          />
+          <h3 className="mt-8 mb-3 text-16 font-medium text-fg">Lighthouse</h3>
+          <ComparisonTable
+            columns={["Performance score", "Horoshop", "New storefront", "Change"]}
+            rows={[
+              ["Category “Chandeliers”, phone", "57", "81", "+24"],
+              ["Catalogue, phone", "62", "98", "+36"],
+              ["Product, phone", "62", "73", "+11"],
+              ["Home, phone", "95", "76", "−19"],
+              ["Category “Chandeliers”, desktop", "66", "72", "+6"],
+              ["Product, desktop", "91", "75", "−16"],
+              ["Accessibility, every page", "89–96", "99–100", "better"],
+              ["SEO, every page", "92", "100", "better"],
+            ]}
+          />
+          <Prose className="mt-6">
+            <p>
+              Both stores were measured with the same scripts on one Mac in Europe, a day apart,
+              each page in a fresh browser with no cache and no cookies. Interactions used the same
+              two products on both sites, three times each. During the cold loads and interactions
+              the new store’s analytics were blocked, to keep launch-day statistics clean, so the
+              tables compare first-party bytes; the old store also loaded 0.8 MB of trackers on
+              every page. Lighthouse ran with trackers on for both.
+            </p>
+            <p>
+              Not everything got better. The old store served phones a separate, stripped-down
+              template, so a phone now downloads a third more and makes three times as many
+              requests, and still finishes sooner because the server answers faster. Start-up
+              JavaScript is the real cost: on desktop product pages and listings Lighthouse’s
+              blocking time went from 0 to 430–660 ms, mostly hydration of the listing panels, the
+              product gallery and the router, which is why some desktop scores fell. Checkout also
+              opens slower, because it makes several server calls in a row. Google’s real-user data
+              for the new store arrives after its 28-day window, around mid-December.
+            </p>
+          </Prose>
         </Section>
 
         <SectionGroup label="Engineering">

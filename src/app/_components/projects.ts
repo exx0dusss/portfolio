@@ -38,11 +38,11 @@ export const PROJECTS: Project[] = [
     title: "SalonSvitlo",
     since: 2024,
     scale: "20K+",
-    status: "development",
+    status: "live",
     href: "/projects/salonsvitlo",
     favicon: "/projects/salonsvitlo/favicon.png",
     iconFilled: true,
-    photos: 16,
+    photos: 24,
     cardImage: "/projects/salonsvitlo/card-cover.jpg",
   },
   {

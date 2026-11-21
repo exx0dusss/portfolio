@@ -25,7 +25,7 @@ const SEO = {
   slug: "salonsvitlo",
   title: "SalonSvitlo gallery",
   description:
-    "Screenshots of the SalonSvitlo storefront, shot on demo data: catalogue, product pages, checkout, the customer’s account and the same flows on a phone.",
+    "Screenshots of the live SalonSvitlo storefront: catalogue, search, product pages, cart, checkout and the same flows on a phone.",
 };
 
 export const metadata: Metadata = {
@@ -55,8 +55,8 @@ export default async function SalonSvitloGalleryPage({
             { key: "Shown on", value: "Demo data", sub: "the shop’s catalogue, made-up customer" },
             {
               key: "Status",
-              value: "In development",
-              sub: "release planned for end of autumn 2026",
+              value: "Live",
+              sub: "launched November 2026",
             },
           ]}
           openness={{ tone: "client", label: "Client work · private" }}
@@ -68,10 +68,8 @@ export default async function SalonSvitloGalleryPage({
           <div className="mb-5.5">
             <Prose>
               <p>
-                A real build of the storefront running on demo data. Products, prices and photos are
-                the shop’s own; the customer, orders, reviews, labels and stock levels are made up.
-                The back office is closed and isn’t shown, and more of the storefront will be added
-                here once it is live.
+                The live store at salonsvitlo.com.ua, shot as a guest a few days after launch. The
+                back office is closed and isn’t shown.
               </p>
             </Prose>
           </div>

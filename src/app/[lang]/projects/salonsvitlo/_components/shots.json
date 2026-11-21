@@ -7,15 +7,14 @@
         "device": "desktop",
         "raw": ["01-home/02-hits-shelf"],
         "title": "Best-sellers shelf",
-        "alt": "The homepage shelf of best-selling lamps, each card carrying a “Хіт” label, a rating and a price"
+        "alt": "The homepage shelf of best-selling lamps, each card labelled “Топ продажів”, with price and stock"
       },
       {
         "id": "home-brands",
         "device": "desktop",
         "raw": ["01-home/05-brands"],
         "title": "Brands",
-        "alt": "The homepage strip of manufacturer logos linking to each brand’s catalogue",
-        "hold": true
+        "alt": "The homepage strip of manufacturer logos linking to each brand’s catalogue"
       },
       {
         "id": "mega-menu",
@@ -36,15 +35,14 @@
         "device": "desktop",
         "raw": ["02-catalogue/04-sort-open"],
         "title": "Sorting",
-        "alt": "A category listing with the sort menu open: popularity, price and newest",
-        "hold": true
+        "alt": "A category listing with the sort menu open: popularity, price and newest"
       },
       {
         "id": "filters",
         "device": "desktop",
-        "raw": ["25-filters/02-filter-applied"],
+        "raw": ["25-filters/01-filters-sidebar"],
         "title": "Filters",
-        "alt": "A category narrowed to best-sellers, with rating and manufacturer filters in the sidebar"
+        "alt": "A category’s filter sidebar: manufacturers with product counts and range sliders for width and height"
       },
       {
         "id": "search-suggest",
@@ -58,8 +56,7 @@
         "device": "desktop",
         "raw": ["03-search/03-search-results"],
         "title": "Search results",
-        "alt": "A page of search results with filters",
-        "hold": true
+        "alt": "A page of search results with filters"
       }
     ]
   },
@@ -93,39 +90,35 @@
         "device": "desktop",
         "raw": ["23-product-popovers/03-price-tiers"],
         "title": "Discount ladder",
-        "alt": "A popover explaining the discount ladder: the price falls as the order total grows",
-        "hold": true
+        "alt": "A popover explaining the discount ladder: the price falls as the order total grows"
       },
       {
         "id": "delivery-details",
         "device": "desktop",
-        "raw": ["23-product-popovers/05-delivery-details"],
+        "raw": ["23-product-popovers/04-delivery-details"],
         "title": "Delivery details",
-        "alt": "A popover with delivery options, prices and dates for the chosen city",
-        "hold": true
+        "alt": "A popover with delivery options, prices and dates for the chosen city"
       },
       {
         "id": "gallery-fullscreen",
         "device": "desktop",
         "raw": ["23-product-popovers/01-gallery-fullscreen"],
         "title": "Photo viewer",
-        "alt": "A product photo open fullscreen with a thumbnail strip",
-        "hold": true
+        "alt": "A product photo open fullscreen with a thumbnail strip"
       },
       {
         "id": "room-calculator",
         "device": "desktop",
-        "raw": ["23-product-popovers/06-room-calculator"],
+        "raw": ["23-product-popovers/05-room-calculator"],
         "title": "Room calculator",
         "alt": "A dialog estimating how many chandeliers a 15 m² living room needs, with a button to add them all"
       },
       {
         "id": "sale-product",
         "device": "desktop",
-        "raw": ["23-product-popovers/09-sale-product"],
+        "raw": ["23-product-popovers/08-sale-product"],
         "title": "A product on sale",
-        "alt": "A product page showing a crossed-out price, the sale price and the saving",
-        "hold": true
+        "alt": "A product page showing a crossed-out price, the sale price and the saving"
       }
     ]
   },
@@ -147,11 +140,11 @@
         "alt": "The cart page with items, quantities, a promo code field and the order total"
       },
       {
-        "id": "checkout-delivery",
+        "id": "checkout",
         "device": "desktop",
-        "raw": ["06-checkout/03-delivery-step"],
-        "title": "Delivery step",
-        "alt": "Checkout’s delivery step offering Nova Poshta, Ukrposhta, courier, locker and showroom pickup"
+        "raw": ["06-checkout-open/01-contacts-step"],
+        "title": "Checkout",
+        "alt": "Guest checkout’s first step: contact details beside the order summary, with no account needed"
       },
       {
         "id": "checkout-pickup",
@@ -347,8 +340,7 @@
         "device": "phone",
         "raw": ["03-search/02-search-suggestions", "03-search/03-search-results"],
         "title": "Search",
-        "alt": "Search suggestions and results on an iPhone",
-        "hold": true
+        "alt": "Search suggestions and results on an iPhone"
       },
       {
         "id": "phone-product",
@@ -368,9 +360,9 @@
       {
         "id": "phone-cart",
         "device": "phone",
-        "raw": ["05-cart/01-mini-cart", "06-checkout/03-delivery-step"],
-        "title": "Cart and delivery",
-        "alt": "The cart sheet and checkout’s delivery step on an iPhone"
+        "raw": ["05-cart/01-mini-cart", "06-checkout-open/01-contacts-step"],
+        "title": "Cart and checkout",
+        "alt": "The mini cart and the first checkout step on an iPhone"
       },
       {
         "id": "phone-payment",

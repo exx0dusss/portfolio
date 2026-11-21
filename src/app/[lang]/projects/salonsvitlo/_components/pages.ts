@@ -1,3 +1,5 @@
+import type { ComparePair } from "./before-after";
+
 import type { ProjectTab } from "../../_components/project-tabs";
 import type { Shot, ShotGroup } from "../../_components/gallery";
 
@@ -35,7 +37,7 @@ export const SALON_COVER: Shot = {
   title: "Homepage",
   thumb: "/projects/salonsvitlo/hero.webp",
   src: "/projects/salonsvitlo/hero.webp",
-  alt: "The SalonSvitlo storefront homepage in a Safari window: a category bar, three promotional banners and a shelf of best-selling lamps labelled “Хіт”",
+  alt: "The SalonSvitlo storefront homepage in a Safari window: a category bar, three promotional banners and a shelf of best-selling lamps labelled “Топ продажів”",
 };
 
 /** The gallery's shots, grouped; built by `pnpm screens gallery` from shots.json.
@@ -66,7 +68,7 @@ export const SALON_PREVIEW: Shot[] = [
   "product",
   "filters",
   "mini-cart",
-  "checkout-delivery",
+  "checkout",
   "search-suggest",
   "phone-home",
   "phone-cart",
@@ -78,3 +80,22 @@ export const SALON_PREVIEW: Shot[] = [
 
 /** The screenshot faded out behind the "+N" card: the first one it hides. */
 export const SALON_MORE_SHOT: Shot = SALON_SHOTS.find((s) => !SALON_PREVIEW.includes(s))!;
+
+/** The same pages on the old Horoshop store (shot 18 Nov 2026, its last day)
+ *  and on the new storefront (19 Nov 2026), framed by `shot` from the crawls
+ *  in .screenshots/salonsvitlo-com-ua{,-new}. */
+export const SALON_COMPARE: ComparePair[] = [
+  { id: "home", device: "desktop", title: "Home" },
+  { id: "category", device: "desktop", title: "Category: chandeliers" },
+  { id: "filter", device: "desktop", title: "Filter: in stock" },
+  { id: "megamenu", device: "desktop", title: "Catalogue menu" },
+  { id: "search", device: "desktop", title: "Search suggestions" },
+  { id: "product", device: "desktop", title: "Product page" },
+  { id: "cart", device: "desktop", title: "Cart with two items" },
+  { id: "checkout", device: "desktop", title: "Checkout" },
+  { id: "m-home", device: "phone", title: "Home" },
+  { id: "m-category", device: "phone", title: "Category: chandeliers" },
+  { id: "m-menu", device: "phone", title: "Catalogue menu" },
+  { id: "m-search", device: "phone", title: "Search suggestions" },
+  { id: "m-product", device: "phone", title: "Product page" },
+];
