@@ -24,6 +24,25 @@ const eslintConfig = defineConfig([
       "shadcn/no-unknown-classes": "error",
     },
   },
+  {
+    // links go through @/components/link, which holds prefetch until the
+    // page has loaded (Next.js 16.5 otherwise prefetches during first paint)
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/components/link.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "next/link",
+              message: "Import { Link } from '@/components/link' instead.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

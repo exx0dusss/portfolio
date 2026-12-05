@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 
 import { LastEdited } from "@/components/layout/last-edited";
 import { GithubLogoIcon, LinkedinLogoIcon, XLogoIcon } from "@/components/ui/icons";

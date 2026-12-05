@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 
 import { Section, SectionLabel, SectionNote } from "@/components/page";
 import { type Dictionary, type Locale, localePath } from "@/i18n";

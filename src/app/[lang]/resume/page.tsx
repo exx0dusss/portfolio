@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/components/link";
 
 import { LocaleLink } from "@/components/locale-link";
 import { PageShell } from "@/components/page";
