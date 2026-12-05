@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 
@@ -96,6 +97,9 @@ export default async function RootLayout({
         {children}
         <SiteFooter lang={lang} dict={dict.footer} name={dict.name} />
         <ScrollToTop label={dict.nav.toTop} />
+        {/* Vercel Web Analytics: cookieless page views, script served from
+            this domain's /_vercel/insights, so no consent banner needed */}
+        <Analytics />
       </body>
     </html>
   );
