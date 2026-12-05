@@ -3,11 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // memoizes components and hooks at build time, so no manual useMemo/memo
   reactCompiler: true,
-  // React <ViewTransition> on route changes: a project's name morphs from the
-  // work list into the case-study heading. Unsupported browsers just navigate.
-  experimental: {
-    viewTransition: true,
-  },
+  // React <ViewTransition> on route changes (a project's name morphs from the
+  // work list into the case-study heading) needs no flag since Next.js 16.3.
+  // Unsupported browsers just navigate.
   // Projects renamed in Oct 2026; keep old links working.
   async redirects() {
     return [
