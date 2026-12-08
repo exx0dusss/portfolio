@@ -3,11 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // memoizes components and hooks at build time, so no manual useMemo/memo
   reactCompiler: true,
-  experimental: {
-    // route.go handlers (src/app/api/go) run as compiled Go, not Node.js.
-    // `next dev` and `next build` need Go 1.24+ on PATH (or TURBOPACK_GO).
-    goRoutes: true,
-  },
   // React <ViewTransition> on route changes (a project's name morphs from the
   // work list into the case-study heading) needs no flag since Next.js 16.3.
   // Unsupported browsers just navigate.
