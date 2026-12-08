@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 
 import { InlineScript } from "@/components/inline-script";
+import { ConsentBanner } from "@/components/layout/consent-banner";
 import { HistoryScroll } from "@/components/layout/history-scroll";
 import { RefBeacon } from "@/components/layout/ref-beacon";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { getDictionary, hasLocale, LOCALES, OG_LOCALE } from "@/i18n";
+import { CONSENT_SCRIPT, GA_ID } from "@/lib/consent";
 import { SITE } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "@/styles/globals.css";
@@ -85,6 +87,9 @@ export default async function RootLayout({
         {/* a saved theme applies before first paint, so the other one never
             flashes */}
         <InlineScript html={THEME_SCRIPT} />
+        {/* GA4 Consent Mode defaults, before gtag.js: no cookies until the
+            visitor accepts in the ConsentBanner */}
+        <InlineScript html={CONSENT_SCRIPT} />
       </head>
       <body>
         <script
@@ -97,9 +102,10 @@ export default async function RootLayout({
         {children}
         <SiteFooter lang={lang} dict={dict.footer} name={dict.name} />
         <ScrollToTop label={dict.nav.toTop} />
-        {/* Vercel Web Analytics: cookieless page views, script served from
-            this domain's /_vercel/insights, so no consent banner needed */}
-        <Analytics />
+        <ConsentBanner dict={dict.consent} />
+        {/* GA4; history-based page views (enhanced measurement) count the
+            client-side navigations */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
       </body>
     </html>
   );

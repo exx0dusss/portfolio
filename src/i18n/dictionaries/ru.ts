@@ -23,7 +23,13 @@ export const ru: Dictionary = {
     toTop: "Наверх",
     certificates: "Сертификаты",
   },
-  footer: { colophon: "Колофон", lastEdited: "Последнее изменение" },
+  footer: { colophon: "Колофон", lastEdited: "Последнее изменение", cookies: "Настройки cookie" },
+  consent: {
+    label: "Cookie аналитики",
+    text: "Можно учесть ваш визит в Google Analytics? Он ставит cookie; для рекламы ничего не используется.",
+    accept: "Разрешить",
+    decline: "Отклонить",
+  },
   hero: {
     title: "Дизайн и разработка веб-продуктов",
     scope: [

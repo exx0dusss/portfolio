@@ -96,7 +96,11 @@ async function newPage(browser, width, theme) {
     colorScheme: theme,
     reducedMotion: "reduce",
   });
-  await context.addInitScript((value) => localStorage.setItem("theme", value), theme);
+  await context.addInitScript((value) => {
+    localStorage.setItem("theme", value);
+    // a decided visitor: the analytics banner would cover the page
+    localStorage.setItem("analytics-consent", "denied");
+  }, theme);
   // third-party embeds (the live preview's iframe) aren't ours to compare
   await context.route(
     (url) => !url.href.startsWith(BASE_URL),

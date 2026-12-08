@@ -1,8 +1,10 @@
 import Link from "next/link";
 
+import { ConsentSettingsLink } from "@/components/layout/consent-banner";
 import { LastEdited } from "@/components/layout/last-edited";
 import { GithubLogoIcon, LinkedinLogoIcon, XLogoIcon } from "@/components/ui/icons";
 import { type Dictionary, type Locale, localePath } from "@/i18n";
+import { cn } from "@/lib/utils/cn";
 
 interface SiteFooterProps {
   lang: Locale;
@@ -28,6 +30,10 @@ export function SiteFooter({ lang, dict, name }: SiteFooterProps) {
         <Link href={localePath(lang, "/colophon")} className={linkClass}>
           {dict.colophon}
         </Link>
+        <ConsentSettingsLink
+          label={dict.cookies}
+          className={cn(linkClass, "cursor-pointer border-none bg-transparent p-0")}
+        />
         <a href="https://github.com/exx0dusss" className={linkClass}>
           <GithubLogoIcon aria-hidden /> GitHub
         </a>

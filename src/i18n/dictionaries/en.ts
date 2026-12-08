@@ -29,7 +29,8 @@ export interface Dictionary {
     toTop: string;
     certificates: string;
   };
-  footer: { colophon: string; lastEdited: string };
+  footer: { colophon: string; lastEdited: string; cookies: string };
+  consent: { label: string; text: string; accept: string; decline: string };
   hero: { title: string; scope: [string, string, string, string]; seeWork: string; resume: string };
   work: {
     label: string;
@@ -112,7 +113,13 @@ export const en: Dictionary = {
     toTop: "Back to top",
     certificates: "Certificates",
   },
-  footer: { colophon: "Colophon", lastEdited: "Last edited" },
+  footer: { colophon: "Colophon", lastEdited: "Last edited", cookies: "Cookie settings" },
+  consent: {
+    label: "Analytics cookies",
+    text: "May I count your visit with Google Analytics? It sets a cookie; nothing is used for ads.",
+    accept: "Accept",
+    decline: "Decline",
+  },
   hero: {
     title: "I design and build web products",
     scope: [
