@@ -1,0 +1,8 @@
+.git
+.next
+node_modules
+.claude
+.vercel
+*.tsbuildinfo
+tymur-mustafaiev-master-cv.pdf
+scripts/screenshots/out

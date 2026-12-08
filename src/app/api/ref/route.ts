@@ -50,10 +50,21 @@ const BOT = /bot|crawl|spider|preview|slurp|headless|lighthouse|facebookexternal
 const PER_MINUTE = 30;
 let seen: number[] = [];
 
+/** The visitor's country code: Cloudflare's header in front of the server,
+ *  Vercel's when deployed there. */
+function countryOf(request: Request): string | null {
+  return request.headers.get("cf-ipcountry") ?? request.headers.get("x-vercel-ip-country");
+}
+
 /** A short-lived stand-in for the caller, for the per-client budget: a hash
  *  of the address, never the address itself (./_lib/visits.ts, admit). */
 async function clientKey(request: Request): Promise<string> {
-  const address = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  // behind Cloudflare and Coolify's proxy, x-forwarded-for may only hold
+  // Cloudflare's edge address; cf-connecting-ip is the visitor's
+  const address =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
   const salt = process.env.REF_TELEGRAM_WEBHOOK_SECRET ?? "ref";
   const bytes = new TextEncoder().encode(`${salt}:${address}`);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
@@ -166,7 +177,7 @@ export async function POST(request: Request) {
     seen.push(now);
     const lone: Visit = {
       ref,
-      country: clean(request.headers.get("x-vercel-ip-country"), 2),
+      country: clean(countryOf(request), 2),
       device: /Mobi|Android|iPhone/i.test(agent) ? "phone" : "desktop",
       events: [event],
     };
@@ -193,7 +204,7 @@ export async function POST(request: Request) {
       if (existing && existing.ref !== ref) return done;
       const visit: Visit = existing ?? {
         ref,
-        country: clean(request.headers.get("x-vercel-ip-country"), 2),
+        country: clean(countryOf(request), 2),
         device: /Mobi|Android|iPhone/i.test(agent) ? "phone" : "desktop",
         events: [],
       };
