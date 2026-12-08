@@ -7,7 +7,7 @@ export const CONSENT_KEY = "analytics-consent";
 
 /** Fired on window when the banner should open or close. */
 const CONSENT_EVENT = "consent:change";
-let reopened = false;
+let pinned = false;
 
 /**
  * Google Consent Mode v2, run in <head> before gtag.js loads. Until the
@@ -29,7 +29,10 @@ export function readConsent(): ConsentChoice | null {
   }
 }
 
-/** Saves the choice and tells GA at once, without a reload. */
+const notify = () => window.dispatchEvent(new Event(CONSENT_EVENT));
+
+/** Saves the choice and tells GA at once, without a reload. The banner
+ *  stays as it is: closeConsent() dismisses it, so it can thank first. */
 export function saveConsent(choice: ConsentChoice) {
   try {
     localStorage.setItem(CONSENT_KEY, choice);
@@ -37,14 +40,19 @@ export function saveConsent(choice: ConsentChoice) {
     // private mode: the choice holds for this page only
   }
   window.gtag?.("consent", "update", { analytics_storage: choice });
-  reopened = false;
-  window.dispatchEvent(new Event(CONSENT_EVENT));
+  notify();
 }
 
-/** Shows the banner again (the footer's "Cookie settings"). */
-export function reopenConsent() {
-  reopened = true;
-  window.dispatchEvent(new Event(CONSENT_EVENT));
+/** Keeps the banner open whatever was chosen: the footer's "Cookie
+ *  settings", or the moment it thanks the visitor. */
+export function pinConsent() {
+  pinned = true;
+  notify();
+}
+
+export function closeConsent() {
+  pinned = false;
+  notify();
 }
 
 /** For useSyncExternalStore: whether the banner is open. */
@@ -52,7 +60,7 @@ export function subscribeConsent(onChange: () => void) {
   window.addEventListener(CONSENT_EVENT, onChange);
   return () => window.removeEventListener(CONSENT_EVENT, onChange);
 }
-export const consentOpen = () => reopened || readConsent() === null;
+export const consentOpen = () => pinned || readConsent() === null;
 
 declare global {
   interface Window {

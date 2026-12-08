@@ -30,7 +30,7 @@ export interface Dictionary {
     certificates: string;
   };
   footer: { colophon: string; lastEdited: string; cookies: string };
-  consent: { label: string; text: string; accept: string; decline: string };
+  consent: { label: string; text: string; accept: string; decline: string; thanks: string };
   hero: { title: string; scope: [string, string, string, string]; seeWork: string; resume: string };
   work: {
     label: string;
@@ -119,6 +119,7 @@ export const en: Dictionary = {
     text: "May I count your visit with Google Analytics? It sets a cookie; nothing is used for ads.",
     accept: "Accept",
     decline: "Decline",
+    thanks: "Thank you!",
   },
   hero: {
     title: "I design and build web products",

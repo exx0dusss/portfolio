@@ -29,6 +29,7 @@ export const uk: Dictionary = {
     text: "Можна врахувати ваш візит у Google Analytics? Він ставить cookie; для реклами нічого не використовується.",
     accept: "Дозволити",
     decline: "Відхилити",
+    thanks: "Дякую!",
   },
   hero: {
     title: "Дизайн і розробка вебпродуктів",

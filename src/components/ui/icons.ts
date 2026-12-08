@@ -23,6 +23,7 @@ export {
   ChatsCircleIcon,
   CheckIcon,
   ChecksIcon,
+  CookieIcon,
   CircleHalfIcon,
   CloudArrowUpIcon,
   CodeIcon,
